@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>page2.html</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffc2d1, #c2e9fb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('stars.gif') repeat;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      max-width: 600px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .typing {
+      font-size: 0.8em;
+      color: #333;
+      white-space: pre-wrap;
+      text-align: left;
+      line-height: 1.5em;
+      min-height: 150px;
+    }
+
+    .btn-next, .btn-play {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1em;
+      background: #ff90b3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-next:hover, .btn-play:hover {
+      background: #ff6fa2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="box">
+    <div id="text" class="typing"></div>
+    <button class="btn-play" onclick="playMusic()">nyalain dulu bro 🎵</button>
+    <button class="btn-next" onclick="nextPage()">lanjuttt 💫</button>
+  </div>
+
+  <audio id="bg-music" loop>
+    <source src="sempurna.mp3" type="audio/mp3" />
+  </audio>
+
+  <script>
+    const message = `hai, malaaa
+
+1 agustus adalah girlfriend day, aku ga punya pacar sii, dan juga bingung mau ucapin ke siapaa…
+tapi lucu juga ya, di hari kayak gini, yang keinget malah kamuu (padahal cuma temen, wkwk yaudah lah)
+gausah GR, aku cuma ngasih ucapan biar kamu ga lupa kalo kamu berhak disayang dan di treat dgn baik, walaupun cuma lewat kata2 orang iseng kayak aku
+mal, semoga kamu selalu mengagumkan dan selalu jadi wujud lagu sempurna untukku
+semoga kamu dapat seseorang yg bisa liat kamu sebagaimana kamu pengen dilihat dan sebagaimana kamu pengen di perlakukan.
+tapi kalau nanti kamu nyari yg agak nyebelin, tengil, tapi baik dan gak drama, ya…coba tebak sendiri siapa
+Congratss gf day, mal. kamu layak dapet ucapan ini, meskipun kamu bukan “gf ku (karena ya memang bukan hehe)”, tapi kamu tetap “a girl worth celebrating.”`;
+
+    let i = 0;
+    function typeWriter() {
+      if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+      }
+    }
+    typeWriter();
+
+    function playMusic() {
+      const music = document.getElementById("bg-music");
+      music.play();
+    }
+
+    function nextPage() {
+      window.location.href = "page3.html";
+    }
+  </script>
+
+</body>
+</html>
